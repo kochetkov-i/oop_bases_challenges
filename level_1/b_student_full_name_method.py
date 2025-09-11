@@ -18,5 +18,12 @@ class Student:
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    my_student = Student(
+        name='John',
+        surname='Doe',
+        faculty='philosophy',
+        course=3
+    )
+    my_student_full_name = my_student.get_full_name()
+    print(my_student_full_name)
 

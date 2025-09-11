@@ -9,8 +9,32 @@
 
 
 class Product:
-    pass  # код писать тут
+    """
+    price - в копейках/центах
+    weight - в граммах
+    """
+
+    def __init__(self, name: str, description: str, price: int, weight: int):
+        self.name = name
+        self.description = description
+        self.price = price
+        self.weight = weight
+
+    @property
+    def get_price_rub(self):
+        return self.price / 100
+
+    def get_product_info(self):
+        return (f'Информация о продукте:\n'
+                f'название: {self.name},\nописание: {self.description},\n'
+                f'цена: {self.get_price_rub},\nвес: {self.weight}')
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    my_product = Product(
+        name='Learn Python',
+        description='Programming Training Course',
+        price=5000000,
+        weight=0
+    )
+    print(my_product.get_product_info())
