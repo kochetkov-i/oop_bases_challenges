@@ -6,9 +6,17 @@
     2. Добавьте ему метод should_be_banned, который проверяет, должен ли быть пользователь забанен.
        Пользователя стоит забанить, если его фамилия находится в SURNAMES_TO_BAN.
 """
+from dataclasses import dataclass
 
 SURNAMES_TO_BAN = ['Vaughn', 'Wilhelm', 'Santaros', 'Porter', 'Smith']
 
 
+@dataclass(frozen=True, kw_only=True, slots=True)
 class User:
-    pass  # код писать тут
+    name: str
+    surname: str
+    age: int
+
+    @property
+    def should_be_banned(self) -> bool:
+        return self.surname in SURNAMES_TO_BAN

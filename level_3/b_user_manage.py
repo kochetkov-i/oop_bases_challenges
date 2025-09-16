@@ -10,21 +10,50 @@
     3. Создайте экземпляры каждого из трех классов и у каждого экземпляра вызовите все возможные методы.
 """
 
-
 class UserManager:
     def __init__(self):
         self.usernames = []
 
-    def add_user(self, username):
+    def add_user(self, username: str):
         self.usernames.append(username)
+        return self
 
-    def get_users(self):
+    def get_users(self) -> list[str]:
         return self.usernames
 
 
-# код писать тут
+class AdminManager(UserManager):
+    def ban_username(self, username: str):
+        try:
+            self.usernames.remove(username)
+            return self
+        except ValueError:
+            return "Такого пользователя не существует."
+
+
+class SuperAdminManager(AdminManager):
+    def ban_all_users(self):
+        self.usernames.clear()
+        return self
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    user_manager = UserManager().add_user('John')
+    print(user_manager.get_users())
 
+    admin_manager = AdminManager().add_user('John').add_user('Jane')
+    print(admin_manager.get_users())
+    ban_result = admin_manager.ban_username('Jack')
+    if ban_result:
+        print(ban_result)
+    admin_manager.ban_username('Jane')
+    print(admin_manager.get_users())
+
+    super_admin_manager = SuperAdminManager().add_user('Jane').add_user('John').add_user('Dave')
+    print(super_admin_manager.get_users())
+    ban_result = super_admin_manager.ban_username('Jack')
+    if ban_result:
+        print(ban_result)
+    super_admin_manager.ban_username('Jane')
+    print(super_admin_manager.get_users())
+    print(super_admin_manager.ban_all_users().get_users())
