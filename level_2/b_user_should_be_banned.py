@@ -17,6 +17,5 @@ class User:
     surname: str
     age: int
 
-    @property
-    def should_be_banned(self) -> bool:
+    def check_user_should_be_banned(self) -> bool:
         return self.surname in SURNAMES_TO_BAN

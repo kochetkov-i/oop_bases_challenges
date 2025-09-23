@@ -22,9 +22,9 @@ class User:
     name: str
 
     @property
-    def generate_short_user_description(self) -> str:
+    def short_user_description(self) -> str:
         return f'User with id {self.user_id} has {self.username} username and {self.name} name'
 
     @property
-    def make_username_capitalized(self) -> str:
+    def username_capitalized(self) -> str:
         return self.username.capitalize()

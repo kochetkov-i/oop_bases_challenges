@@ -8,13 +8,15 @@
     4. Создать экземпляр класс CreditAccount и вызвать у него каждый из возможных методов.
 """
 from decimal import Decimal
-from dataclasses import dataclass
 
 
-@dataclass(kw_only=True, slots=True)
 class BankAccount:
-    owner_full_name: str
-    balance: Decimal
+    def __init__(self, owner_full_name: str, balance: Decimal):
+        self.owner_full_name = owner_full_name
+        self.balance = balance
+
+    def __str__(self):
+        return f'BankAccount owner {self.owner_full_name} has balance {self.balance}'
 
     def increase_balance(self, amount: Decimal) -> None:
         self.balance += amount
@@ -23,7 +25,6 @@ class BankAccount:
         self.balance -= amount
 
 
-@dataclass(kw_only=True, slots=True)
 class CreditAccount(BankAccount):
 
     def is_eligible_for_credit(self) -> bool:

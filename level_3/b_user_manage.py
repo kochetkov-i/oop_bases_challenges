@@ -1,3 +1,5 @@
+from math import trunc
+from typing import Self
 """
 У нас есть класс UserManager, который содержит в себе спискок юзернэймов пользователей и может расширять этот список.
 
@@ -11,10 +13,10 @@
 """
 
 class UserManager:
-    def __init__(self):
+    def __init__(self) -> None:
         self.usernames = []
 
-    def add_user(self, username: str):
+    def add_user(self, username: str) -> Self:
         self.usernames.append(username)
         return self
 
@@ -23,18 +25,16 @@ class UserManager:
 
 
 class AdminManager(UserManager):
-    def ban_username(self, username: str):
-        try:
-            self.usernames.remove(username)
-            return self
-        except ValueError:
-            return "Такого пользователя не существует."
-
+    def ban_username(self, username: str) -> bool:
+        if username not in self.usernames:
+            print("Такого пользователя не существует.")
+            return False
+        self.usernames.remove(username)
+        return True
 
 class SuperAdminManager(AdminManager):
-    def ban_all_users(self):
+    def ban_all_users(self) -> None:
         self.usernames.clear()
-        return self
 
 
 if __name__ == '__main__':
@@ -56,4 +56,5 @@ if __name__ == '__main__':
         print(ban_result)
     super_admin_manager.ban_username('Jane')
     print(super_admin_manager.get_users())
-    print(super_admin_manager.ban_all_users().get_users())
+    super_admin_manager.ban_all_users()
+    print(super_admin_manager.get_users())
