@@ -7,25 +7,43 @@
     3. Создать экземпляр класс BankAccount и вызвать у него каждый из возможных методов.
     4. Создать экземпляр класс CreditAccount и вызвать у него каждый из возможных методов.
 """
+from decimal import Decimal
 
-# код писать тут
 
-
-class CreditAccount:
-    def __init__(self, owner_full_name: str, balance: float):
+class BankAccount:
+    def __init__(self, owner_full_name: str, balance: Decimal):
         self.owner_full_name = owner_full_name
         self.balance = balance
 
-    def increase_balance(self, amount: float):
+    def __str__(self):
+        return f'BankAccount owner {self.owner_full_name} has balance {self.balance}'
+
+    def increase_balance(self, amount: Decimal) -> None:
         self.balance += amount
 
-    def decrease_balance(self, amount: float):
+    def decrease_balance(self, amount: Decimal) -> None:
         self.balance -= amount
 
-    def is_eligible_for_credit(self):
+
+class CreditAccount(BankAccount):
+
+    def is_eligible_for_credit(self) -> bool:
         return self.balance > 1000
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    bank_account = BankAccount(owner_full_name='John Doe', balance=Decimal(1000.0))
+    print(bank_account)
+    bank_account.increase_balance(Decimal(100))
+    print(bank_account)
+    bank_account.decrease_balance(Decimal(300))
+    print(bank_account)
 
+    credit_account = CreditAccount(owner_full_name='Jane Doe', balance=Decimal('1242.67'))
+    print(credit_account)
+    credit_account.increase_balance(Decimal('8.33'))
+    print(credit_account)
+    print(f'is_eligible_for_credit: {credit_account.is_eligible_for_credit()}')
+    credit_account.decrease_balance(Decimal(1000))
+    print(credit_account)
+    print(f'is_eligible_for_credit: {credit_account.is_eligible_for_credit()}')

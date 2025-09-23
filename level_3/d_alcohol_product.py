@@ -9,25 +9,32 @@
        Для определения текущего часа можно использовать datetime.now().hour
     3. Создайте экземпляр класса AlcoholProduct и проверьте, можно ли сейчас продавать алкоголь.
 """
+import dataclasses
 from datetime import datetime
 
 
+@dataclasses.dataclass(kw_only=True)
 class Product:
-    def __init__(self, title, price, stock_quantity):
-        self.title = title
-        self.price = price
-        self.stock_quantity = stock_quantity
+    title: str
+    price: float
+    stock_quantity: int
 
-    def get_discounted_price(self, discount_percentage):
+    def get_discounted_price(self, discount_percentage) -> float:
         return self.price * (1 - discount_percentage / 100)
 
-    def is_available(self):
+    @property
+    def is_available(self) -> bool:
         return self.stock_quantity > 0
 
 
+@dataclasses.dataclass(kw_only=True)
 class AlcoholProduct(Product):
-    pass  # код писать тут
+    @property
+    def is_available(self) -> bool:
+        now_hours = datetime.now().hour
+        return super().is_available and 5 < now_hours < 23
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    alc_product = AlcoholProduct(title='Вино', price=1000.0, stock_quantity=3)
+    print(alc_product.is_available)

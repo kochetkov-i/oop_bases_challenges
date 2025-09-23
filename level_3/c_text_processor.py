@@ -10,18 +10,34 @@
 
 
 class TextProcessor:
-    def __init__(self, text):
+    def __init__(self, text: str):
         self.text = text
 
-    def to_upper(self):
+    def to_upper(self) -> str:
         return self.text.upper()
 
-    def summarize(self):
+    def summarize(self) -> str:
         return f'Total text length: {len(self.text)}'
 
 
-# код писать тут
+class AdvancedTextProcessor(TextProcessor):
 
+    def summarize(self) -> str:
+        summarize = super().summarize()
+        words_count = len(self.text.split())
+        return f'{summarize}, total number of words in the text: {words_count}'
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    text_proc = TextProcessor(
+        text='Создайте экземпляры каждого из двух классов и у каждого экземпляра вызовите все возможные методы.'
+    )
+    print(text_proc.to_upper())
+    print(text_proc.summarize())
+    print('*'*5)
+
+    advanced_proc = AdvancedTextProcessor(
+        text='Создайте экземпляры каждого из двух классов и у каждого экземпляра вызовите все возможные методы.'
+    )
+    print(advanced_proc.to_upper())
+    print(advanced_proc.summarize())
+
