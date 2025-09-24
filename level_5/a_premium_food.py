@@ -16,15 +16,25 @@ class Product:
         self.title = title
         self.price = price
 
-    def get_product_info(self):
+    def get_product_info(self) -> str:
         return f'Product title: {self.title}, price: {self.price}'
 
 
 class FoodProductMixin:
-    def is_premium_food(self):
+    def is_premium_food(self) -> bool:
         return self.price > 10
+
+class FoodProduct(Product, FoodProductMixin):
+    def get_product_info(self) -> str:
+        product_info = super().get_product_info()
+        premium_title = '(Premium)' if self.is_premium_food() else ''
+        return f'{product_info} {premium_title}'
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    banana = FoodProduct(title='Banana', price=145.0)
+    print(banana.get_product_info())
+
+    bred = FoodProduct(title='Bred', price=5.0)
+    print(bred.get_product_info())
 

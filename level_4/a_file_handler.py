@@ -17,21 +17,36 @@ import json
 
 
 class FileHandler:
-    def __init__(self, filename):
+    def __init__(self, filename: str) -> None:
         self.filename = filename
 
-    def read(self):
+    def read(self) -> str:
         with open(self.filename, 'r') as file:
             return file.read()
 
 
 class JSONHandler(FileHandler):
-    pass  # код писать тут
+
+    def read(self):
+        with open(self.filename, 'r', encoding='utf-8') as jsonfile:
+            return str(json.load(jsonfile))
 
 
 class CSVHandler(FileHandler):
-    pass  # код писать тут
+
+    def read(self):
+        with open(self.filename, newline='', encoding='utf-8') as csvfile:
+            reader = csv.DictReader(csvfile)
+            all_text = '\n'.join(str(row) for row in reader)
+            return all_text
 
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    list_file_handlers = [
+        FileHandler(filename='data/text.txt'),
+        JSONHandler(filename='data/recipes.json'),
+        CSVHandler(filename='data/user_info.csv'),
+    ]
+    for handler in list_file_handlers:
+        print(handler.read())
+        print('-'*50)
