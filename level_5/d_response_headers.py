@@ -10,18 +10,21 @@
        для этого
     3. Создайте экземпляр класса CustomResponse и вызовите у него метод generate_headers, все ли хэдэры теперь на месте.
 """
+from typing import TypeAlias
 
+
+Headers: TypeAlias = dict[str, str | int]
 
 class BaseResponse:
-    def __init__(self, content: str):
+    def __init__(self, content: str) -> None:
         self.content = content
 
-    def get_byte_content_length(self):
+    def get_byte_content_length(self) -> int:
         return len(self.content.encode('utf-8'))
 
 
 class BaseHeadersMixin:
-    def generate_base_headers(self):
+    def generate_base_headers(self) -> Headers:
         return {
             'Content-Type': 'application/x-www-form-urlencoded',
             'user-agent': (
@@ -30,11 +33,18 @@ class BaseHeadersMixin:
             ),
         }
 
-    def generate_headers(self):
+    def generate_headers(self) -> Headers:
         return self.generate_base_headers()
 
 
-# код писать тут
+class CustomResponse(BaseHeadersMixin, BaseResponse):
+    def generate_headers(self) -> Headers:
+        headers = super().generate_headers()
+        byte_content_length = self.get_byte_content_length()
+        headers['Content-Length'] = byte_content_length
+        return  headers
+
 
 if __name__ == '__main__':
-    pass  # код писать тут
+    custom_response = CustomResponse(content='ervferwge')
+    print(custom_response.generate_headers())
