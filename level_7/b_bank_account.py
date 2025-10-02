@@ -12,13 +12,21 @@
 class BankAccount:
     min_balance = -100
 
-    def __init__(self, owner: str, balance: float):
+    def __init__(self, owner: str, balance: float) -> None:
         self.owner = owner
         self.balance = balance
 
-    def decrease_balance(self, amount: float):
-        pass  # писать код тут
+    def decrease_balance(self, amount: float) -> None:
+        new_balance_value = self.balance - amount
+        if new_balance_value < self.min_balance:
+            raise ValueError(f'Result amount {new_balance_value} is less than {self.min_balance}')
+
+        self.balance = new_balance_value
 
 
 if __name__ == '__main__':
-    pass  # писать код тут
+    my_account = BankAccount(owner='John Doe', balance=50.00)
+    for amount in [20.00, 30.00, 50.00, 50.00, 1.00]:
+        my_account.decrease_balance(amount)
+        print(my_account.balance)
+        print('-' * 10)
